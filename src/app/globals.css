@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Fonts (mapped from next/font variables) ── */
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  /* ── Colors: Ivory / Cream Backgrounds ── */
+  --color-ivory: #FAF7F2;
+  --color-cream: #F0E6D6;
+  --color-ivory-dark: #EDE5D8;
+
+  /* ── Colors: Gold Palette ── */
+  --color-gold: #C9952E;
+  --color-gold-light: #D4A843;
+  --color-gold-dark: #A87A1F;
+  --color-gold-muted: rgba(201, 149, 46, 0.15);
+  --color-gold-border: rgba(201, 149, 46, 0.25);
+
+  /* ── Colors: Lavender Palette ── */
+  --color-lavender: #A78BFA;
+  --color-lavender-light: #DDD6FE;
+  --color-lavender-deep: #7C3AED;
+  --color-lavender-muted: rgba(167, 139, 250, 0.12);
+  --color-lavender-border: rgba(167, 139, 250, 0.2);
+
+  /* ── Colors: Plum / Dark Palette ── */
+  --color-plum: #2D2235;
+  --color-plum-deep: #1A1025;
+  --color-plum-light: #3D2F4A;
+
+  /* ── Colors: Text ── */
+  --color-text-dark: #2D2235;
+  --color-text-body: #5A5063;
+  --color-text-muted: #8A7F96;
+  --color-text-light: #B8B0C4;
+
+  /* ── Shadows ── */
+  --shadow-soft: 0 2px 20px rgba(45, 34, 53, 0.06);
+  --shadow-card: 0 4px 30px rgba(45, 34, 53, 0.08);
+  --shadow-gold: 0 4px 20px rgba(201, 149, 46, 0.15);
+  --shadow-elevated: 0 8px 40px rgba(45, 34, 53, 0.12);
+
+  /* ── Animations ── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-text-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom Utilities ── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-hero {
+  background: linear-gradient(180deg, var(--color-ivory) 0%, var(--color-cream) 50%, var(--color-ivory) 100%);
+}
+
+.bg-gradient-lavender {
+  background: linear-gradient(180deg, var(--color-lavender-muted) 0%, var(--color-ivory) 100%);
+}
+
+.gold-border-card {
+  border: 1px solid var(--color-gold-border);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-lavender-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lavender);
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-gold-muted);
+  color: var(--color-text-dark);
 }
