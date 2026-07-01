@@ -41,10 +41,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-full bg-gold-muted flex items-center justify-center group-hover:bg-gold/20 transition-colors duration-300">
-              <svg className="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-              </svg>
+            <div className="w-9 h-9 rounded-full bg-gold-muted flex items-center justify-center group-hover:bg-gold/20 transition-colors duration-300 overflow-hidden">
+              <img src="/favicon.ico" alt="Tarot.Ananya Logo" className="w-6 h-6 object-contain" />
             </div>
             <div>
               <span className="font-serif text-xl font-bold text-text-dark leading-none">
