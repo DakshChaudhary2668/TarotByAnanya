@@ -41,8 +41,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-full bg-gold-muted flex items-center justify-center group-hover:bg-gold/20 transition-colors duration-300 overflow-hidden">
-              <img src="/favicon.ico" alt="Tarot.Ananya Logo" className="w-6 h-6 object-contain" />
+            <div className="flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <img src="/favicon-transparent.png" alt="Tarot.Ananya Logo" className="w-8 h-8 object-contain drop-shadow-sm" />
             </div>
             <div>
               <span className="font-serif text-xl font-bold text-text-dark leading-none">
