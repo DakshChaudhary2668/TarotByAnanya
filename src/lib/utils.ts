@@ -7,25 +7,39 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 // ── Booking Form Data ──
-// Simplified: only name, whatsapp, service. Future-ready for Razorpay.
 export interface BookingFormData {
   name: string;
   whatsapp: string;
   service: string;
+  preferredDate?: string;
+  preferredTime?: string;
+  message?: string;
 }
 
 // ── WhatsApp URL Generator ──
 export function generateWhatsAppURL(data: BookingFormData): string {
   const phoneNumber = CONTACT_INFO.whatsapp.number;
 
-  const message = `Hi Ananya 👋
+  let message = `Hi Ananya 👋
+
+I'd like to book a consultation.
 
 Name: ${data.name}
-WhatsApp: ${data.whatsapp}
-Service: ${data.service}
+Phone: ${data.whatsapp}
+Selected Service: ${data.service}`;
 
-I would like to book a consultation.
-Please share the available slots and payment details.`;
+  if (data.preferredDate) {
+    message += `\nPreferred Date: ${data.preferredDate}`;
+  }
+  if (data.preferredTime) {
+    message += `\nPreferred Time: ${data.preferredTime}`;
+  }
+
+  message += `\n\nPlease let me know the available slots.`;
+
+  if (data.message) {
+    message += `\n\nAdditional Message: ${data.message}`;
+  }
 
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 }
@@ -43,8 +57,3 @@ export function scrollToSection(id: string) {
     element.scrollIntoView({ behavior: "smooth" });
   }
 }
-
-// ── Future: Razorpay Integration Hook ──
-// When ready to add Razorpay, create a `processPayment(data: BookingFormData, amount: number)`
-// function here that handles the payment flow before redirecting to WhatsApp.
-// The BookingFormData interface is designed to be extended with payment fields.

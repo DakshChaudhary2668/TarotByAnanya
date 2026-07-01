@@ -8,67 +8,207 @@ export const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-// ── Services ──
-export interface Service {
-  name: string;
-  description: string;
-  duration: string;
+// ── Service Tier (duration/label + price) ──
+export interface ServiceTier {
+  label: string;
   price: string;
-  icon: string;
+}
+
+// ── Individual Service within a category ──
+export interface ServiceItem {
+  name: string;
+  description?: string;
+  tiers: ServiceTier[];
   popular?: boolean;
 }
 
-export const SERVICES: Service[] = [
+// ── Service Category ──
+export interface ServiceCategory {
+  categoryName: string;
+  categoryIcon: string;
+  description?: string;
+  badge?: string; // e.g. "Urgent Reading +₹80"
+  services: ServiceItem[];
+}
+
+// ── All Service Categories ──
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
-    name: "Love & Relationship Clarity Reading",
+    categoryName: "Tarot & Oracle Readings",
+    categoryIcon: "sparkles",
     description:
-      "Gain deep insight into your love life, soulmate connections and relationship patterns. Uncover hidden dynamics, heal past wounds and find clarity on the path your heart is meant to walk.",
-    duration: "45 min",
-    price: "₹1499",
-    icon: "heart",
-    popular: true,
+      "Receive intuitive guidance through tarot and oracle cards. Every reading is private, personal and tailored to your questions.",
+    badge: "Urgent Reading +₹80",
+    services: [
+      {
+        name: "Single Question Reading",
+        tiers: [{ label: "1 Question", price: "₹111" }],
+        popular: true,
+      },
+      {
+        name: "Two Questions",
+        tiers: [{ label: "2 Questions", price: "₹199" }],
+      },
+      {
+        name: "Three Questions",
+        tiers: [{ label: "3 Questions", price: "₹299" }],
+      },
+      {
+        name: "Five Questions",
+        tiers: [{ label: "5 Questions", price: "₹555" }],
+      },
+      {
+        name: "Voice Consultation",
+        description:
+          "A live voice consultation for deeper clarity and real-time guidance on your questions.",
+        tiers: [
+          { label: "15 Minutes", price: "₹399" },
+          { label: "30 Minutes", price: "₹599" },
+          { label: "60 Minutes", price: "₹1999" },
+        ],
+      },
+    ],
   },
   {
-    name: "Career & Life Direction Reading",
+    categoryName: "Love & Relationship",
+    categoryIcon: "heart",
     description:
-      "Navigate career crossroads with confidence. Receive intuitive guidance on your professional path, upcoming opportunities and the aligned next steps for your growth and fulfillment.",
-    duration: "45 min",
-    price: "₹1499",
-    icon: "briefcase",
+      "Navigate matters of the heart with compassion and clarity. Understand hidden feelings, emotional energies and the path ahead.",
+    services: [
+      {
+        name: "Detailed Love Reading",
+        description:
+          "A detailed relationship reading covering the present situation, emotional energies, hidden feelings, possible future direction and practical guidance for moving forward.",
+        tiers: [{ label: "30 Min Call Session", price: "₹666" }],
+        popular: true,
+      },
+    ],
   },
   {
-    name: "Wealth & Financial Guidance Reading",
+    categoryName: "Birth Chart (Kundli Analysis)",
+    categoryIcon: "chart",
     description:
-      "Identify and release money blocks, align with abundance and receive clarity on business decisions, investments and your financial trajectory.",
-    duration: "60 min",
-    price: "₹1999",
-    icon: "coins",
+      "Deep analysis of your birth chart to understand your life path, personality, strengths and challenges across key life areas.",
+    services: [
+      {
+        name: "Career / Job / Business",
+        description:
+          "Comprehensive career analysis using your birth chart to identify strengths, optimal career paths and timing for key professional decisions.",
+        tiers: [{ label: "Full Analysis", price: "₹1200" }],
+      },
+      {
+        name: "Health / Anxiety / Stress",
+        description:
+          "Understand the planetary influences on your physical and mental well-being, with guidance on managing stress and improving vitality.",
+        tiers: [{ label: "Full Analysis", price: "₹1200" }],
+      },
+      {
+        name: "Marriage Compatibility",
+        description:
+          "A thorough compatibility analysis between two birth charts covering emotional harmony, long-term potential and areas of growth.",
+        tiers: [{ label: "Full Analysis", price: "₹1500" }],
+        popular: true,
+      },
+      {
+        name: "Complete Kundli Analysis",
+        description:
+          "A comprehensive reading of your entire birth chart covering career, relationships, finances, health, spiritual growth and life purpose.",
+        tiers: [{ label: "Full Analysis", price: "₹2000" }],
+      },
+    ],
   },
   {
-    name: "Personalized Tarot Insight Session",
+    categoryName: "Reiki Healing",
+    categoryIcon: "hand",
     description:
-      "A comprehensive reading across all major life areas — love, career, finances, health and personal growth. Perfect when you need holistic guidance and a clear overall picture.",
-    duration: "30 min",
-    price: "₹999",
-    icon: "sparkles",
+      "Distance Reiki Healing sessions are conducted remotely. Depending on the consultation, a recent photograph or video consultation may be requested.",
+    services: [
+      {
+        name: "Distance Reiki Healing",
+        description:
+          "Powerful distance reiki to release energetic blockages, restore balance and promote deep emotional and physical healing from wherever you are.",
+        tiers: [
+          { label: "1 Day", price: "₹444" },
+          { label: "3 Days", price: "₹1200" },
+          { label: "5 Days", price: "₹1900" },
+          { label: "7 Days", price: "₹2700" },
+          { label: "11 Days", price: "₹3700" },
+        ],
+        popular: true,
+      },
+    ],
   },
   {
-    name: "Reiki Energy Healing Session",
+    categoryName: "Specialized Spiritual Services",
+    categoryIcon: "ritual",
     description:
-      "Experience powerful distance reiki to release energetic blockages, restore balance and promote deep emotional and physical healing from wherever you are.",
-    duration: "45 min",
-    price: "Contact for Pricing",
-    icon: "hand",
-  },
-  {
-    name: "Aura & Energy Cleansing Session",
-    description:
-      "Purify your aura, realign your chakras and clear stagnant energy from your personal space. Feel lighter, protected and vibrant after this transformative session.",
-    duration: "30 min",
-    price: "Contact for Pricing",
-    icon: "wind",
+      "Focused intention-based spiritual work for specific life situations. Each service is performed with sacred rituals and personalized energy work.",
+    services: [
+      {
+        name: "Love Binding",
+        tiers: [
+          { label: "1 Day", price: "₹450" },
+          { label: "3 Days", price: "₹1000" },
+          { label: "5 Days", price: "₹1600" },
+          { label: "7 Days", price: "₹2500" },
+          { label: "11 Days", price: "₹3300" },
+          { label: "21 Days", price: "₹8800" },
+        ],
+      },
+      {
+        name: "Third Person Removal",
+        tiers: [
+          { label: "1 Day", price: "₹444" },
+          { label: "3 Days", price: "₹1000" },
+          { label: "5 Days", price: "₹1900" },
+          { label: "7 Days", price: "₹2600" },
+        ],
+      },
+      {
+        name: "Career Related",
+        description:
+          "Job Attraction, Money Attraction and Business Growth rituals to align your energy with professional abundance.",
+        tiers: [
+          { label: "1 Day", price: "₹666" },
+          { label: "3 Days", price: "₹1111" },
+          { label: "5 Days", price: "₹1666" },
+          { label: "7 Days", price: "₹1999" },
+          { label: "21 Days", price: "₹7999" },
+        ],
+      },
+      {
+        name: "Other Intention Services",
+        description:
+          "Communication, Obsession, Relationship and other intention-based spiritual work.",
+        tiers: [
+          { label: "1 Day", price: "₹555" },
+          { label: "3 Days", price: "₹999" },
+          { label: "5 Days", price: "₹1666" },
+          { label: "7 Days", price: "₹2222" },
+          { label: "11 Days", price: "₹3333" },
+          { label: "21 Days", price: "₹7777" },
+        ],
+      },
+      {
+        name: "Any Intention Ritual",
+        description:
+          "A fully customized ritual tailored to your specific intention and spiritual needs.",
+        tiers: [
+          { label: "1 Day", price: "₹777" },
+          { label: "3 Days", price: "₹1666" },
+          { label: "5 Days", price: "₹2999" },
+          { label: "11 Days", price: "₹3999" },
+          { label: "21 Days", price: "₹7999" },
+        ],
+      },
+    ],
   },
 ];
+
+// ── Flat list of all service names (for booking dropdown) ──
+export const ALL_SERVICE_NAMES: string[] = SERVICE_CATEGORIES.flatMap(
+  (cat) => cat.services.map((s) => s.name)
+);
 
 // ── FAQ Items ──
 export interface FAQItem {
@@ -98,9 +238,19 @@ export const FAQ_ITEMS: FAQItem[] = [
       "That's completely okay! Many clients come without specific questions. I can do a general reading that covers all major life areas — love, career, finances, health, and spiritual growth. The cards always reveal what you need to hear most.",
   },
   {
-    question: "Do you offer refunds?",
+    question: "How does Birth Chart (Kundli) Analysis work?",
     answer:
-      "Due to the personal nature of readings, refunds are not offered once a session has been completed. However, if you're unsatisfied, please reach out and I'll do my best to address your concerns. Your satisfaction matters deeply to me.",
+      "Birth chart analysis uses your exact date, time and place of birth to map the planetary positions at the moment you were born. This reveals deep insights into your personality, life path, career potential, relationship patterns and health tendencies. I need your accurate birth details to conduct this analysis.",
+  },
+  {
+    question: "How does Distance Reiki Healing work?",
+    answer:
+      "Distance Reiki is just as powerful as in-person healing. Energy transcends physical boundaries. During a session, I channel healing energy to you remotely. You may be asked to share a recent photograph or join a brief video call depending on the consultation. Many clients report feeling warmth, tingling, or deep relaxation during the session.",
+  },
+  {
+    question: "How are payments handled?",
+    answer:
+      "After your booking is confirmed, Ananya will personally share the payment details with you via WhatsApp. Payment is completed before the session begins. This ensures a smooth, personal and secure process.",
   },
   {
     question: "Can I book for someone else?",
@@ -205,39 +355,39 @@ export interface Feature {
 
 export const WHY_CHOOSE_FEATURES: Feature[] = [
   {
-    title: "Certified & Experienced",
-    description:
-      "5+ years as a certified tarot reader and reiki master with thousands of successful sessions.",
-    icon: "award",
-  },
-  {
-    title: "Confidential & Safe",
+    title: "Confidential Sessions",
     description:
       "100% private, judgment-free space. Your secrets and stories are always sacred with me.",
     icon: "shield",
   },
   {
-    title: "Global Clients",
+    title: "Personalized Guidance",
     description:
-      "Serving seekers across 30+ countries with remote readings that are just as powerful.",
-    icon: "globe",
-  },
-  {
-    title: "Compassionate Approach",
-    description:
-      "Intuitive, honest and rooted in compassion. I guide with love, never fear.",
-    icon: "heart-handshake",
-  },
-  {
-    title: "Energy + Tarot Combined",
-    description:
-      "A unique blend of ancient tarot wisdom with reiki healing for holistic guidance.",
+      "Every session is tailored to your unique questions, energy and life situation. No generic readings.",
     icon: "sparkles",
   },
   {
-    title: "Easy WhatsApp Booking",
+    title: "Online Consultation",
     description:
-      "Book in seconds via WhatsApp. No complex forms, no waiting. Simple and personal.",
+      "Serving seekers across 30+ countries with remote readings that are just as powerful as in-person.",
+    icon: "globe",
+  },
+  {
+    title: "Safe Space",
+    description:
+      "A warm, supportive environment where you can share freely without fear of judgment.",
+    icon: "heart-handshake",
+  },
+  {
+    title: "Judgment-Free Support",
+    description:
+      "Intuitive, honest and rooted in compassion. I guide with love, never fear.",
+    icon: "award",
+  },
+  {
+    title: "Distance Sessions Available",
+    description:
+      "Reiki healing, tarot readings and spiritual services — all available remotely via WhatsApp.",
     icon: "message-circle",
   },
 ];

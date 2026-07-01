@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { SERVICES } from "@/lib/constants";
+import { ALL_SERVICE_NAMES } from "@/lib/constants";
 import { generateWhatsAppURL, type BookingFormData } from "@/lib/utils";
 
 export default function Booking() {
@@ -11,6 +11,9 @@ export default function Booking() {
     name: "",
     whatsapp: "",
     service: "",
+    preferredDate: "",
+    preferredTime: "",
+    message: "",
   });
 
   const [errors, setErrors] = useState<Partial<BookingFormData>>({});
@@ -43,63 +46,48 @@ export default function Booking() {
       // Lazy load supabase to avoid client side issues if env vars are missing during build
       const { getSupabase } = await import("@/lib/supabase");
       const supabase = getSupabase();
-      
+
       if (!supabase) {
         console.error("Supabase client could not be initialized. Cannot save booking.");
-        setSubmitError("System error: Unable to process booking. Please message directly on WhatsApp using the floating button.");
+        // Still redirect to WhatsApp even if Supabase fails
+        const url = generateWhatsAppURL(formData);
+        window.open(url, "_blank");
         setIsSubmitting(false);
         return;
       }
 
+      // Only save name, phone, service to Supabase (not date/time/message)
       const payload = {
         name: formData.name,
         phone: formData.whatsapp,
         service: formData.service,
       };
 
-      console.log("Submitting booking:", payload);
-
-      const { data, error, status, statusText } = await supabase
+      const { error } = await supabase
         .from("bookings")
         .insert([payload]);
 
-      console.log("Supabase Response:", {
-        data,
-        error,
-        status,
-        statusText
-      });
-
       if (error) {
-        console.error("Supabase Raw Error:", error);
-        try {
-          console.error("Supabase Stringified Error:", JSON.stringify(error, null, 2));
-        } catch (e) {
-          console.error("Could not stringify error");
-        }
-        
-        const errorMessage = (error as any)?.message || String(error) || "Unknown error";
-        console.error("Extracted Error Message:", errorMessage);
-
-        setSubmitError(`Failed to save booking: ${errorMessage}. Please try again or message directly on WhatsApp.`);
-        setIsSubmitting(false);
-        return;
+        console.error("Supabase insert error:", error);
+        // Still redirect to WhatsApp even if DB save fails
       }
 
-      // If successful, redirect to WhatsApp
+      // Redirect to WhatsApp regardless
       const url = generateWhatsAppURL(formData);
       window.open(url, "_blank");
-      
+
     } catch (err) {
       console.error("Unexpected error during submission:", err);
-      setSubmitError("An unexpected error occurred. Please try again or message directly on WhatsApp.");
+      // Still redirect to WhatsApp on unexpected errors
+      const url = generateWhatsAppURL(formData);
+      window.open(url, "_blank");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -214,7 +202,7 @@ export default function Booking() {
           </div>
 
           {/* Service */}
-          <div className="mb-8">
+          <div className="mb-5">
             <label htmlFor="booking-service" className={labelStyles}>
               Select Service
             </label>
@@ -227,13 +215,59 @@ export default function Booking() {
               required
             >
               <option value="">Choose your session type</option>
-              {SERVICES.map((s) => (
-                <option key={s.name} value={s.name}>
-                  {s.name} — {s.duration}
+              {ALL_SERVICE_NAMES.map((name) => (
+                <option key={name} value={name}>
+                  {name}
                 </option>
               ))}
             </select>
             {errors.service && <p className={errorStyles}>{errors.service}</p>}
+          </div>
+
+          {/* Preferred Date & Time — side by side */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div>
+              <label htmlFor="booking-date" className={labelStyles}>
+                Preferred Date <span className="text-text-muted font-normal">(Optional)</span>
+              </label>
+              <input
+                id="booking-date"
+                type="date"
+                name="preferredDate"
+                value={formData.preferredDate}
+                onChange={handleChange}
+                className={inputStyles}
+              />
+            </div>
+            <div>
+              <label htmlFor="booking-time" className={labelStyles}>
+                Preferred Time <span className="text-text-muted font-normal">(Optional)</span>
+              </label>
+              <input
+                id="booking-time"
+                type="time"
+                name="preferredTime"
+                value={formData.preferredTime}
+                onChange={handleChange}
+                className={inputStyles}
+              />
+            </div>
+          </div>
+
+          {/* Message */}
+          <div className="mb-8">
+            <label htmlFor="booking-message" className={labelStyles}>
+              Message <span className="text-text-muted font-normal">(Optional)</span>
+            </label>
+            <textarea
+              id="booking-message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Any specific questions or details you'd like to share..."
+              className={`${inputStyles} resize-none`}
+              rows={3}
+            />
           </div>
 
           {/* Submit Button */}
@@ -276,14 +310,18 @@ export default function Booking() {
 
           {/* Disclaimer & Trust Signals */}
           <div className="mt-6 text-center">
-            <div className="flex justify-center items-center gap-3 text-xs font-medium text-text-muted mb-3">
+            <div className="flex flex-wrap justify-center items-center gap-3 text-xs font-medium text-text-muted mb-3">
               <span className="flex items-center gap-1">
                 <svg className="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                 Personalized Readings
               </span>
               <span className="flex items-center gap-1">
                 <svg className="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                Safe & Supportive Environment
+                Safe & Supportive
+              </span>
+              <span className="flex items-center gap-1">
+                <svg className="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                Distance Sessions
               </span>
             </div>
             <p className="text-text-muted/80 text-[11px] leading-relaxed max-w-sm mx-auto">

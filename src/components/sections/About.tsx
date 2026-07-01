@@ -82,13 +82,13 @@ export default function About() {
 
             <div className="space-y-5 text-text-body leading-relaxed mb-8 -mt-4">
               <p>
-                Hi, I&apos;m Ananya — a Tarot Reader and Reiki Practitioner dedicated to helping you gain clarity, confidence, and emotional healing. I specialize in providing guidance for love, relationships, career, finances, and personal growth.
+                Hi, I&apos;m Ananya — a Tarot Reader, Reiki Practitioner and Birth Chart Analyst dedicated to helping you gain clarity, confidence and emotional healing at every stage of life.
               </p>
               <p>
-                My approach is rooted in compassion and empowerment. I offer a safe, judgment-free space where we explore your path together. Every session is entirely confidential and personalized to your unique journey, ensuring you leave with actionable insight and a renewed sense of peace.
+                I specialize in Love &amp; Relationships, Career Guidance, Spiritual Guidance, Reiki Healing, Birth Chart (Kundli) Analysis and Energy Healing. My approach is rooted in compassion and empowerment — I offer a safe, judgment-free space where we explore your path together.
               </p>
               <p>
-                Over the years, I have had the privilege of helping individuals navigate crossroads, overcome emotional blocks, and make confident decisions. My goal is never to tell you your future, but to empower you with the clarity needed to create it.
+                Every session is entirely confidential and personalized to your unique journey. My goal is never to tell you your future, but to empower you with the clarity needed to create it. Whether you&apos;re seeking answers through the cards, healing through energy work, or insight through your birth chart — I am here to guide you.
               </p>
             </div>
 

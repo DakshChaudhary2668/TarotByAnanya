@@ -16,15 +16,20 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title:
-    "Ananya Tarot & Reiki | Online Tarot Reading & Reiki Healing in India",
+    "Tarot.Ananya | Online Tarot Reading, Birth Chart Analysis & Reiki Healing",
   description:
-    "Book a personalized online tarot reading or reiki healing session with Ananya — a certified tarot reader and reiki practitioner. Get clarity on love, career, finances and spiritual growth. Trusted by 2,000+ clients across 30+ countries. Book via WhatsApp.",
+    "Book a personalized online tarot reading, birth chart (kundli) analysis or reiki healing session with Ananya. Get clarity on love, career, finances and spiritual growth. Trusted by 2,000+ clients across 30+ countries. Book via WhatsApp.",
   keywords: [
     "online tarot reading",
     "tarot reader India",
     "love tarot reading",
     "career tarot reading",
+    "career guidance",
+    "birth chart analysis",
+    "kundli analysis",
+    "marriage compatibility",
     "reiki healing",
+    "distance reiki healing",
     "spiritual guidance",
     "online consultation",
     "tarot reading online consultation",
@@ -35,31 +40,31 @@ export const metadata: Metadata = {
     "energy healing",
     "tarot reading WhatsApp",
     "relationship tarot",
-    "career guidance tarot",
     "financial tarot reading",
-    "distance reiki healing",
     "chakra cleansing",
-    "Ananya tarot",
+    "love binding",
+    "spiritual services",
+    "Tarot Ananya",
   ],
   authors: [{ name: "Ananya" }],
-  creator: "Ananya Tarot & Reiki",
-  publisher: "Ananya Tarot & Reiki",
+  creator: "Tarot.Ananya",
+  publisher: "Tarot.Ananya",
   openGraph: {
     title:
-      "Ananya Tarot & Reiki | Online Tarot Reading & Spiritual Guidance",
+      "Tarot.Ananya | Online Tarot Reading, Birth Chart & Spiritual Guidance",
     description:
-      "Find clarity, healing and direction with personalized tarot readings and reiki healing by Ananya. Certified practitioner trusted by 2,000+ clients worldwide. Book your session via WhatsApp.",
+      "Find clarity, healing and direction with personalized tarot readings, birth chart analysis and reiki healing by Ananya. Trusted by 2,000+ clients worldwide. Book via WhatsApp.",
     type: "website",
     locale: "en_IN",
-    siteName: "Ananya Tarot & Reiki",
+    siteName: "Tarot.Ananya",
     url: "https://ananya-tarot.com",
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Ananya Tarot & Reiki | Online Tarot Reading & Reiki Healing",
+      "Tarot.Ananya | Online Tarot Reading & Reiki Healing",
     description:
-      "Personalized tarot readings and reiki healing sessions. Find clarity on love, career and life. Book via WhatsApp — trusted by 2,000+ clients across 30+ countries.",
+      "Personalized tarot readings, birth chart analysis and reiki healing sessions. Find clarity on love, career and life. Book via WhatsApp.",
   },
   robots: {
     index: true,
